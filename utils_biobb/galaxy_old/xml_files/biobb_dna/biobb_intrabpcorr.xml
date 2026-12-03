@@ -27,10 +27,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__sequence__dq__:__dq__${properties.sequence}__dq__,__dq__seqpos__dq__:${properties.seqpos}__cc____cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_filename_shear) != 'None':
@@ -85,6 +83,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"properties":{"sequence":"${properties.sequence}","seqpos":${properties.seqpos}}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_filename_shear" type="data" format="ser"  optional="False" label="input SER file" help="Path to .ser file with data for helical parameter &#39;shear&#39;. Format: [input].ser"/>
@@ -110,15 +116,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

@@ -17,10 +17,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__basename__dq__:__dq__${properties.basename}__dq__,__dq__charge__dq__:${properties.charge},__dq__charge_method__dq__:__dq__${properties.charge_method}__dq__,__dq__multiplicity__dq__:${properties.multiplicity},__dq__atom_type__dq__:__dq__${properties.atom_type}__dq__,__dq__protein_ff__dq__:__dq__${properties.protein_ff}__dq__,__dq__qprog__dq__:__dq__${properties.qprog}__dq__,__dq__keyword__dq__:__dq__${properties.keyword}__dq__,__dq__max_time__dq__:${properties.max_time},__dq__predindex__dq__:__dq__${properties.predindex}__dq__,__dq__cnstop__dq__:${properties.cnstop},__dq__chiral__dq__:${properties.chiral},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_path) != 'None':
@@ -53,6 +51,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"properties":{"basename":"${properties.basename}","charge":${properties.charge},"charge_method":"${properties.charge_method}","multiplicity":${properties.multiplicity},"atom_type":"${properties.atom_type}","protein_ff":"${properties.protein_ff}","qprog":"${properties.qprog}","keyword":"${properties.keyword}","max_time":${properties.max_time},"predindex":"${properties.predindex}","cnstop":${properties.cnstop},"chiral":${properties.chiral},"binary_path":"${properties.binary_path}"}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_path" type="data" format="pdb,mdl,mol2"  optional="False" label="input PDB,MDL,MOL2 file" help="Path to the input file. Format: [input].[format]"/>
@@ -76,15 +82,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

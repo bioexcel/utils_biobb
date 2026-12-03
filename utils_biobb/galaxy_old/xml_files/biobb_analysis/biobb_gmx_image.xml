@@ -21,10 +21,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__fit_selection__dq__:__dq__${properties.fit_selection}__dq__,__dq__center_selection__dq__:__dq__${properties.center_selection}__dq__,__dq__cluster_selection__dq__:__dq__${properties.cluster_selection}__dq__,__dq__output_selection__dq__:__dq__${properties.output_selection}__dq__,__dq__pbc__dq__:__dq__${properties.pbc}__dq__,__dq__center__dq__:${properties.center},__dq__ur__dq__:__dq__${properties.ur}__dq__,__dq__fit__dq__:__dq__${properties.fit}__dq__,__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_traj_path) != 'None':
@@ -57,6 +55,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"properties":{"fit_selection":"${properties.fit_selection}","center_selection":"${properties.center_selection}","cluster_selection":"${properties.cluster_selection}","output_selection":"${properties.output_selection}","pbc":"${properties.pbc}","center":${properties.center},"ur":"${properties.ur}","fit":"${properties.fit}","binary_path":"${properties.binary_path}"}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_traj_path" type="data" format="xtc,trr,cpt,gro,g96,pdb,tng"  optional="False" label="input XTC,TRR,CPT,GRO,G96,PDB,TNG file" help="Path to the GROMACS trajectory file. Format: [input].[format]"/>
@@ -72,15 +78,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

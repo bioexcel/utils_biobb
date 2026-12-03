@@ -17,10 +17,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__flip__dq__:${properties.flip},__dq__noflip__dq__:${properties.noflip},__dq__nuclear__dq__:${properties.nuclear},__dq__nooh__dq__:${properties.nooh},__dq__oh__dq__:${properties.oh},__dq__his__dq__:${properties.his},__dq__noheth__dq__:${properties.noheth},__dq__rotnh3__dq__:${properties.rotnh3},__dq__norotnh3__dq__:${properties.norotnh3},__dq__rotexist__dq__:${properties.rotexist},__dq__rotexoh__dq__:${properties.rotexoh},__dq__allalt__dq__:${properties.allalt},__dq__onlya__dq__:${properties.onlya},__dq__charges__dq__:${properties.charges},__dq__dorotmet__dq__:${properties.dorotmet},__dq__noadjust__dq__:${properties.noadjust},__dq__metal_bump__dq__:${properties.metal_bump},__dq__non_metal_bump__dq__:${properties.non_metal_bump},__dq__build__dq__:${properties.build},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_path) != 'None':
@@ -41,6 +39,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"properties":{"flip":${properties.flip},"noflip":${properties.noflip},"nuclear":${properties.nuclear},"nooh":${properties.nooh},"oh":${properties.oh},"his":${properties.his},"noheth":${properties.noheth},"rotnh3":${properties.rotnh3},"norotnh3":${properties.norotnh3},"rotexist":${properties.rotexist},"rotexoh":${properties.rotexoh},"allalt":${properties.allalt},"onlya":${properties.onlya},"charges":${properties.charges},"dorotmet":${properties.dorotmet},"noadjust":${properties.noadjust},"metal_bump":${properties.metal_bump},"non_metal_bump":${properties.non_metal_bump},"build":${properties.build},"binary_path":"${properties.binary_path}"}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_path" type="data" format="pdb"  optional="False" label="input PDB file" help="Path to the input file. Format: [input].pdb"/>
@@ -52,15 +58,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

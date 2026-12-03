@@ -19,10 +19,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__start__dq__:${properties.start},__dq__end__dq__:${properties.end},__dq__steps__dq__:${properties.steps},__dq__mask__dq__:__dq__${properties.mask}__dq__,__dq__algorithm__dq__:__dq__${properties.algorithm}__dq__,__dq__clusters__dq__:${properties.clusters},__dq__epsilon__dq__:${properties.epsilon},__dq__minpoints__dq__:${properties.minpoints},__dq__linkage__dq__:__dq__${properties.linkage}__dq__,__dq__metric__dq__:__dq__${properties.metric}__dq__,__dq__metric_mask__dq__:__dq__${properties.metric_mask}__dq__,__dq__mass__dq__:${properties.mass},__dq__nofit__dq__:${properties.nofit},__dq__sieve__dq__:${properties.sieve},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_top_path) != 'None':
@@ -61,6 +59,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"properties":{"start":${properties.start},"end":${properties.end},"steps":${properties.steps},"mask":"${properties.mask}","algorithm":"${properties.algorithm}","clusters":${properties.clusters},"epsilon":${properties.epsilon},"minpoints":${properties.minpoints},"linkage":"${properties.linkage}","metric":"${properties.metric}","metric_mask":"${properties.metric_mask}","mass":${properties.mass},"nofit":${properties.nofit},"sieve":${properties.sieve},"binary_path":"${properties.binary_path}"}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_top_path" type="data" format="top,pdb,prmtop,parmtop,zip"  optional="False" label="input TOP,PDB,PRMTOP,PARMTOP,ZIP file" help="Path to the input structure or topology file. Format: [input].[format]"/>
@@ -86,15 +92,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

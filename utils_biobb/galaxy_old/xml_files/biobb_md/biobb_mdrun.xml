@@ -19,10 +19,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__mpi_bin__dq__:__dq__${properties.mpi_bin}__dq__,__dq__mpi_np__dq__:${properties.mpi_np},__dq__mpi_flags__dq__:__dq__${properties.mpi_flags}__dq__,__dq__checkpoint_time__dq__:${properties.checkpoint_time},__dq__num_threads__dq__:${properties.num_threads},__dq__num_threads_mpi__dq__:${properties.num_threads_mpi},__dq__num_threads_omp__dq__:${properties.num_threads_omp},__dq__num_threads_omp_pme__dq__:${properties.num_threads_omp_pme},__dq__use_gpu__dq__:${properties.use_gpu},__dq__gpu_id__dq__:__dq__${properties.gpu_id}__dq__,__dq__gpu_tasks__dq__:__dq__${properties.gpu_tasks}__dq__,__dq__gmx_lib__dq__:__dq__${properties.gmx_lib}__dq__,__dq__gmx_path__dq__:__dq__${properties.gmx_path}__dq____cc____cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_tpr_path) != 'None':
@@ -73,6 +71,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"properties":{"mpi_bin":"${properties.mpi_bin}","mpi_np":${properties.mpi_np},"mpi_flags":"${properties.mpi_flags}","checkpoint_time":${properties.checkpoint_time},"num_threads":${properties.num_threads},"num_threads_mpi":${properties.num_threads_mpi},"num_threads_omp":${properties.num_threads_omp},"num_threads_omp_pme":${properties.num_threads_omp_pme},"use_gpu":${properties.use_gpu},"gpu_id":"${properties.gpu_id}","gpu_tasks":"${properties.gpu_tasks}","gmx_lib":"${properties.gmx_lib}","gmx_path":"${properties.gmx_path}"}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_tpr_path" type="data" format="tpr"  optional="False" label="input TPR file" help="Path to the portable binary run input file TPR. Format: [input].tpr"/>
@@ -110,15 +116,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

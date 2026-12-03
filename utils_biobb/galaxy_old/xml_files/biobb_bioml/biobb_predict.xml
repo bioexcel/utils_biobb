@@ -21,10 +21,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__scaler__dq__:__dq__${properties.scaler}__dq__,__dq__model_output__dq__:__dq__${properties.model_output}__dq__,__dq__prediction_threshold__dq__:${properties.prediction_threshold},__dq__extracted__dq__:__dq__${properties.extracted}__dq__,__dq__number_similar_samples__dq__:${properties.number_similar_samples}__cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_excel) != 'None':
@@ -57,6 +55,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"scaler":"${properties.scaler}","model_output":"${properties.model_output}","prediction_threshold":${properties.prediction_threshold},"extracted":"${properties.extracted}","number_similar_samples":${properties.number_similar_samples}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_excel" type="data" format="XLSX"  optional="False" label="input XLSX file" help="The file to where the selected features are saved in excel format. Format: [input].XLSX"/>
@@ -72,15 +78,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

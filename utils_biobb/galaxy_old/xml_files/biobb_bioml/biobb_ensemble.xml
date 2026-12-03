@@ -23,10 +23,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__prediction_threshold__dq__:${properties.prediction_threshold},__dq__num_thread__dq__:${properties.num_thread},__dq__precision_weight__dq__:${properties.precision_weight},__dq__recall_weight__dq__:${properties.recall_weight},__dq__class0_weight__dq__:${properties.class0_weight},__dq__report_weight__dq__:${properties.report_weight},__dq__difference_weight__dq__:${properties.difference_weight},__dq__kfold_parameters__dq__:__dq__${properties.kfold_parameters}__dq__,__dq__label__dq__:__dq__${properties.label}__dq__,__dq__scaler__dq__:__dq__${properties.scaler}__dq__,__dq__outliers__dq__:__dq__${properties.outliers}__dq____cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_excel) != 'None':
@@ -65,6 +63,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"prediction_threshold":${properties.prediction_threshold},"num_thread":${properties.num_thread},"precision_weight":${properties.precision_weight},"recall_weight":${properties.recall_weight},"class0_weight":${properties.class0_weight},"report_weight":${properties.report_weight},"difference_weight":${properties.difference_weight},"kfold_parameters":"${properties.kfold_parameters}","label":"${properties.label}","scaler":"${properties.scaler}","outliers":"${properties.outliers}"}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_excel" type="data" format="XLSX"  optional="False" label="input XLSX file" help="The file to where the selected features are saved in excel format. Format: [input].XLSX"/>
@@ -82,15 +88,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

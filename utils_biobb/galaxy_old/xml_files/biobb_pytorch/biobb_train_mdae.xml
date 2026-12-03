@@ -19,10 +19,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__latent_dimensions__dq__:${properties.latent_dimensions},__dq__num_layers__dq__:${properties.num_layers},__dq__num_epochs__dq__:${properties.num_epochs},__dq__lr__dq__:${properties.lr},__dq__lr_step_size__dq__:${properties.lr_step_size},__dq__gamma__dq__:${properties.gamma},__dq__checkpoint_interval__dq__:${properties.checkpoint_interval},__dq__output_checkpoint_prefix__dq__:__dq__${properties.output_checkpoint_prefix}__dq__,__dq__partition__dq__:${properties.partition},__dq__batch_size__dq__:${properties.batch_size},__dq__log_interval__dq__:${properties.log_interval},__dq__input_dimensions__dq__:${properties.input_dimensions},__dq__output_dimensions__dq__:${properties.output_dimensions},__dq__loss_function__dq__:__dq__${properties.loss_function}__dq__,__dq__optimizer__dq__:__dq__${properties.optimizer}__dq__,__dq__seed__dq__:${properties.seed}__cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_train_npy_path) != 'None':
@@ -57,6 +55,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"latent_dimensions":${properties.latent_dimensions},"num_layers":${properties.num_layers},"num_epochs":${properties.num_epochs},"lr":${properties.lr},"lr_step_size":${properties.lr_step_size},"gamma":${properties.gamma},"checkpoint_interval":${properties.checkpoint_interval},"output_checkpoint_prefix":"${properties.output_checkpoint_prefix}","partition":${properties.partition},"batch_size":${properties.batch_size},"log_interval":${properties.log_interval},"input_dimensions":${properties.input_dimensions},"output_dimensions":${properties.output_dimensions},"loss_function":"${properties.loss_function}","optimizer":"${properties.optimizer}","seed":${properties.seed}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_train_npy_path" type="data" format="npy"  optional="False" label="input NPY file" help="Path to the input train data file. Format: [input].npy"/>
@@ -78,15 +84,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>

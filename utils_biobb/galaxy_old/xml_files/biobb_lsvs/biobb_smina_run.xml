@@ -21,10 +21,8 @@
 
         #if $config.sele == "option1":
             --config ${config.properties}_`echo $$`.${config.properties.ext}
-          #else if $config.sele == "option2":
-            --config '${config.jsonstr}'
-          #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__cpu__dq__:${properties.cpu},__dq__exhaustiveness__dq__:${properties.exhaustiveness},__dq__num_modes__dq__:${properties.num_modes},__dq__min_rmsd_filter__dq__:${properties.min_rmsd_filter},__dq__energy_range__dq__:${properties.energy_range},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq__,__dq__scoring__dq__:__dq__${properties.scoring}__dq__,__dq__seed__dq__:${properties.seed}__cc____cc__'
+          #else:
+            --config '$config_file'
           #end if
         
           #if str($input_ligands_sdf_path) != 'None':
@@ -61,6 +59,14 @@
         
     ]]>
     </command>
+    <configfiles>
+        <configfile name="config_file"><![CDATA[#if $config.sele == "option2":
+${config.jsonstr}
+#else if $config.sele == "option3":
+{"properties":{"cpu":${properties.cpu},"exhaustiveness":${properties.exhaustiveness},"num_modes":${properties.num_modes},"min_rmsd_filter":${properties.min_rmsd_filter},"energy_range":${properties.energy_range},"binary_path":"${properties.binary_path}","scoring":"${properties.scoring}","seed":${properties.seed}}}
+#end if
+]]></configfile>
+    </configfiles>
     <inputs>
         
           <param name="input_ligands_sdf_path" type="data" format="sdf"  optional="False" label="input SDF file" help="Path to the input SDF ligands. Format: [input].sdf"/>
@@ -80,15 +86,17 @@
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
-              <option value="option3">Manual Input</option>
               <option value="option1">from configuration file</option>
               <option value="option2">from JSON string</option>
+              <option value="option3" selected="true">Manual Input</option>
             </param>
             <when value="option1">
               <param name="properties" type="data" format="yml,json" optional="false" label="Configuration file" help="File containing tool settings. See below for the syntax"/>
             </when>
             <when value="option2">
-              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax"/>
+              <param name="jsonstr" type="text" value="{}" optional="false" label="JSON string" help="JSON string containing tool settings. See below for the syntax">
+                <sanitizer><valid initial="string.printable"/></sanitizer>
+              </param>
             </when>
             <when value="option3">
             </when>
