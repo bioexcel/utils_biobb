@@ -1,8 +1,8 @@
-<tool id="biobb_haddock_haddock3_extend_ext" name="Haddock3Extend" version="5.3.3" >
+<tool id="biobb_haddock_haddock3_extend_ext" name="Haddock3Extend" version="5.4.0" >
     <description>: Wrapper class for the HADDOCK3 extend module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.3"
+        version="5.4.0"
         >biobb_haddock</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -86,7 +86,7 @@
                 </param>
             
               <param name="binary_path" type="text" label="binary_path" help="Path to the haddock haddock executable binary." optional="false"
-                  value="haddock"
+                  value="haddock3"
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

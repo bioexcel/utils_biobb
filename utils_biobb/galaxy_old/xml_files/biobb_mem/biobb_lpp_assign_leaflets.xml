@@ -1,8 +1,8 @@
-<tool id="biobb_mem_lpp_assign_leaflets_ext" name="LppAssignLeaflets" version="5.3.1" >
+<tool id="biobb_mem_lpp_assign_leaflets_ext" name="LppAssignLeaflets" version="5.4.0" >
     <description>: Wrapper of the LiPyphilic AssignLeaflets module for assigning lipids to leaflets in a bilayer.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_mem</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -105,7 +105,7 @@
                 </param>
             
               <param name="midplane_cutoff" type="float"
-                  value="0.0"
+                  
                   
                   label="midplane_cutoff" help="Minimum distance in *z* an atom must be from the midplane to be assigned to a leaflet rather than the midplane. The default is `0`, in which case all lipids will be assigned to either the upper or lower leaflet. Must be non-negative." optional="true"/>
             
@@ -115,7 +115,7 @@
                   label="n_bins" help="Number of bins in *x* and *y* to use to create a grid of membrane patches. Local membrane midpoints are computed for each patch, and lipids assigned a leaflet based on the distance to their local membrane midpoint. The default is `1`, which is equivalent to computing a single global midpoint." optional="false"/>
             
               <param name="ignore_no_box" type="boolean"
-                  
+                  checked="true"
                   label="ignore_no_box" help="Ignore the absence of box information in the trajectory. If the trajectory does not contain box information, the box will be set to the minimum and maximum positions of the atoms in the trajectory."
                 />
             

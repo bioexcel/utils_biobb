@@ -1,8 +1,8 @@
-<tool id="biobb_mem_cpptraj_density_ext" name="CpptrajDensity" version="5.3.1" >
+<tool id="biobb_mem_cpptraj_density_ext" name="CpptrajDensity" version="5.4.0" >
     <description>: Wrapper of the Ambertools Cpptraj module for calculating density profile along an axis of a given cpptraj compatible trajectory.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_mem</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

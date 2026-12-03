@@ -1,8 +1,8 @@
-<tool id="biobb_pmx_pmxcreate_top_ext" name="PmxcreateTop" version="5.3.1" >
+<tool id="biobb_pmx_pmxcreate_top_ext" name="PmxcreateTop" version="5.4.0" >
     <description>: Wrapper class for the PMX create_top module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_pmx</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

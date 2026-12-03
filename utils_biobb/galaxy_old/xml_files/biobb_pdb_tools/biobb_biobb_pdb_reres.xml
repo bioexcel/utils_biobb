@@ -1,8 +1,8 @@
-<tool id="biobb_pdb_tools_biobb_pdb_reres_ext" name="BiobbPdbReres" version="5.3.2" >
+<tool id="biobb_pdb_tools_biobb_pdb_reres_ext" name="BiobbPdbReres" version="5.4.0" >
     <description>: Renumbers the residues of the PDB file starting from a given number (default 1).</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.0"
         >biobb_pdb_tools</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -68,9 +68,9 @@
           <section name="properties" title="Properties Input">
             
               <param name="number" type="integer"
-                  value="4"
                   
-                  label="number" help="Number of the protein residue." optional="false"/>
+                  
+                  label="number" help="Number of the protein residue." optional="true"/>
             
               <param name="binary_path" type="text" label="binary_path" help="Path to the pdb_reres executable binary." optional="false"
                   value="pdb_reres"

@@ -1,8 +1,8 @@
-<tool id="biobb_haddock_biobb_anarcii_ext" name="BiobbAnarcii" version="5.3.3" >
+<tool id="biobb_haddock_biobb_anarcii_ext" name="BiobbAnarcii" version="5.4.0" >
     <description>: Wrapper class for the ANARCII antibody numbering tool.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.3"
+        version="5.4.0"
         >biobb_haddock</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

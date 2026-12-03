@@ -1,8 +1,8 @@
-<tool id="biobb_dna_average_stiffness_ext" name="AverageStiffness" version="5.3.0" >
+<tool id="biobb_dna_average_stiffness_ext" name="AverageStiffness" version="5.4.0" >
     <description>: Calculate average stiffness constants for each base pair of a trajectory&#39;s series.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_dna</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

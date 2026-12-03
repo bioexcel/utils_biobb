@@ -1,8 +1,8 @@
-<tool id="biobb_cp2k_cp2k_run_ext" name="Cp2kRun" version="5.3.0" >
+<tool id="biobb_cp2k_cp2k_run_ext" name="Cp2kRun" version="5.4.0" >
     <description>: Wrapper of the CP2K QM tool module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_cp2k</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -102,7 +102,7 @@
                 </param>
             
               <param name="mpi_np" type="integer"
-                  value="0"
+                  
                   
                   label="mpi_np" help="Number of MPI processes. Usually an integer bigger than 1." optional="true"/>
             

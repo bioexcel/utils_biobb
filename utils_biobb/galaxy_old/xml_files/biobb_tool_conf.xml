@@ -28,29 +28,29 @@
   <tool file="biobb/biobb_vs/biobb_gnina_select_pose.xml" />
 </section>
 <section id="biobb_mddb" name="MDDB tools" >
-  <tool file="biobb/biobb_mddb/biobb_area_per_lipid.xml" />
-  <tool file="biobb/biobb_mddb/biobb_clusters.xml" />
-  <tool file="biobb/biobb_mddb/biobb_dihedral_energies.xml" />
-  <tool file="biobb/biobb_mddb/biobb_distance_per_residue.xml" />
-  <tool file="biobb/biobb_mddb/biobb_energies.xml" />
-  <tool file="biobb/biobb_mddb/biobb_helical_parameters.xml" />
-  <tool file="biobb/biobb_mddb/biobb_hydrogen_bonds.xml" />
-  <tool file="biobb/biobb_mddb/biobb_input_processing.xml" />
-  <tool file="biobb/biobb_mddb/biobb_lipid_interactions.xml" />
-  <tool file="biobb/biobb_mddb/biobb_lipid_order.xml" />
-  <tool file="biobb/biobb_mddb/biobb_markov.xml" />
-  <tool file="biobb/biobb_mddb/biobb_membrane_channels.xml" />
-  <tool file="biobb/biobb_mddb/biobb_membrane_density.xml" />
-  <tool file="biobb/biobb_mddb/biobb_membrane_thickness.xml" />
-  <tool file="biobb/biobb_mddb/biobb_pca.xml" />
-  <tool file="biobb/biobb_mddb/biobb_pockets.xml" />
-  <tool file="biobb/biobb_mddb/biobb_rgyr.xml" />
-  <tool file="biobb/biobb_mddb/biobb_rmsd_pairwise.xml" />
-  <tool file="biobb/biobb_mddb/biobb_rmsd_per_residue.xml" />
-  <tool file="biobb/biobb_mddb/biobb_rmsds.xml" />
-  <tool file="biobb/biobb_mddb/biobb_rmsf.xml" />
-  <tool file="biobb/biobb_mddb/biobb_sasa.xml" />
-  <tool file="biobb/biobb_mddb/biobb_tmscores.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_area_per_lipid.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_clusters.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_dihedral_energies.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_distance_per_residue.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_energies.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_helical_parameters.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_hydrogen_bonds.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_input_processing.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_lipid_interactions.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_lipid_order.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_markov.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_membrane_channels.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_membrane_density.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_membrane_thickness.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_pca.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_pockets.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_rgyr.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_rmsd_pairwise.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_rmsd_per_residue.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_rmsds.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_rmsf.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_sasa.xml" />
+  <tool file="biobb/biobb_mddb/biobb_mddb_tmscores.xml" />
 </section>
 <section id="biobb_cp2k" name="CP2K QM package" >
   <tool file="biobb/biobb_cp2k/biobb_cp2k_run.xml" />
@@ -150,6 +150,7 @@
   <tool file="biobb/biobb_gromacs/biobb_convert_tpr.xml" />
   <tool file="biobb/biobb_gromacs/biobb_mdrun.xml" />
   <tool file="biobb/biobb_gromacs/biobb_mdrun_plumed.xml" />
+  <tool file="biobb/biobb_gromacs/biobb_mdrun_multidir.xml" />
   <tool file="biobb/biobb_gromacs/biobb_grompp_mdrun.xml" />
   <tool file="biobb/biobb_gromacs/biobb_make_ndx.xml" />
   <tool file="biobb/biobb_gromacs/biobb_gmxselect.xml" />

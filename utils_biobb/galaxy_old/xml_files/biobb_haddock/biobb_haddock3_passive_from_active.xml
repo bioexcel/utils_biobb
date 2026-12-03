@@ -1,8 +1,8 @@
-<tool id="biobb_haddock_haddock3_passive_from_active_ext" name="Haddock3PassiveFromActive" version="5.3.3" >
+<tool id="biobb_haddock_haddock3_passive_from_active_ext" name="Haddock3PassiveFromActive" version="5.4.0" >
     <description>: Wrapper class for the Haddock3-Restraints passive_from_active module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.3"
+        version="5.4.0"
         >biobb_haddock</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -53,7 +53,7 @@
         
           <param name="input_pdb_path" type="data" format="pdb"  optional="False" label="input PDB file" help="Path to the input PDB structure file. Format: [input].pdb"/>
         
-          <param name="input_active_list_path" type="data" format="txt,dat,list"  optional="True" label="input TXT,DAT,LIST file" help="Path to the input file with list of active residues. Format: [input].[format]"/>
+          <param name="input_active_list_path" type="data" format="txt,dat,list"  optional="True" label="input TXT,DAT,LIST file" help="Path to the input file with the active residue numbers, separated by commas, spaces or new lines. Format: [input].[format]"/>
         
         
           <param name="outname_output_actpass_path" type="text" value="myhaddock3_passive_from_active.txt"
@@ -89,7 +89,7 @@
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
             
-              <param name="surface_list_path" type="text" label="surface_list_path" help="Path to file with list of surface residues to filter." optional="true"
+              <param name="surface_list_path" type="text" label="surface_list_path" help="Path to a file with the surface residue numbers to consider, separated by commas, spaces or new lines." optional="true"
                   
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>

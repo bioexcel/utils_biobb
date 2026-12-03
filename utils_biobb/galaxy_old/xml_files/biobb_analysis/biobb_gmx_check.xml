@@ -1,8 +1,8 @@
-<tool id="biobb_analysis_gmx_check_ext" name="GmxCheck" version="5.3.1" >
+<tool id="biobb_analysis_gmx_check_ext" name="GmxCheck" version="5.4.0" >
     <description>: Wrapper of the GROMACS check module for comparing and validating GROMACS files.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_analysis</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -138,29 +138,29 @@
           <section name="properties" title="Properties Input">
             
               <param name="vdwfac" type="float"
-                  value="0.8"
                   
-                  label="vdwfac" help="Fraction of the sum of Van der Waals radii used as warning cutoff." optional="false"/>
+                  
+                  label="vdwfac" help="Fraction of the sum of Van der Waals radii used as warning cutoff. If not set, GROMACS uses 0.8." optional="true"/>
             
               <param name="bonlo" type="float"
-                  value="0.4"
                   
-                  label="bonlo" help="Minimum fraction of the sum of Van der Waals radii for bonded atoms." optional="false"/>
+                  
+                  label="bonlo" help="Minimum fraction of the sum of Van der Waals radii for bonded atoms. If not set, GROMACS uses 0.4." optional="true"/>
             
               <param name="bonhi" type="float"
-                  value="0.7"
                   
-                  label="bonhi" help="Maximum fraction of the sum of Van der Waals radii for bonded atoms." optional="false"/>
+                  
+                  label="bonhi" help="Maximum fraction of the sum of Van der Waals radii for bonded atoms. If not set, GROMACS uses 0.7." optional="true"/>
             
               <param name="relative_tolerance" type="float"
-                  value="0.001"
                   
-                  label="relative_tolerance" help="Relative tolerance for comparing real values." optional="false"/>
+                  
+                  label="relative_tolerance" help="Relative tolerance for comparing real values. If not set, GROMACS uses 0.001." optional="true"/>
             
               <param name="absolute_tolerance" type="float"
-                  value="0.001"
                   
-                  label="absolute_tolerance" help="Absolute tolerance, useful when sums are close to zero." optional="false"/>
+                  
+                  label="absolute_tolerance" help="Absolute tolerance, useful when sums are close to zero. If not set, GROMACS uses 0.001." optional="true"/>
             
               <param name="rmsd" type="boolean"
                   

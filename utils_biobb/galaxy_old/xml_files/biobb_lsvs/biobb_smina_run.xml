@@ -1,8 +1,8 @@
-<tool id="biobb_lsvs_smina_run_ext" name="SminaRun" version="5.2.0" >
+<tool id="biobb_lsvs_smina_run_ext" name="SminaRun" version="5.4.0" >
     <description>: Wrapper of the smina molecular docking software.</description>
     <requirements>
         <requirement type="package"
-        version="5.2.0"
+        version="5.4.0"
         >biobb_lsvs</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -24,7 +24,7 @@
           #else if $config.sele == "option2":
             --config '${config.jsonstr}'
           #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__cpu__dq__:${properties.cpu},__dq__exhaustiveness__dq__:${properties.exhaustiveness},__dq__num_modes__dq__:${properties.num_modes},__dq__min_rmsd_filter__dq__:${properties.min_rmsd_filter},__dq__energy_range__dq__:${properties.energy_range},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq__,__dq__scoring__dq__:__dq__${properties.scoring}__dq____cc____cc__'
+            --config '__oc____dq__properties__dq__:__oc____dq__cpu__dq__:${properties.cpu},__dq__exhaustiveness__dq__:${properties.exhaustiveness},__dq__num_modes__dq__:${properties.num_modes},__dq__min_rmsd_filter__dq__:${properties.min_rmsd_filter},__dq__energy_range__dq__:${properties.energy_range},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq__,__dq__scoring__dq__:__dq__${properties.scoring}__dq__,__dq__seed__dq__:${properties.seed}__cc____cc__'
           #end if
         
           #if str($input_ligands_sdf_path) != 'None':
@@ -110,14 +110,14 @@
                   min="1" max="1000"
                   label="num_modes" help="maximum number of binding modes to generate." optional="false"/>
             
-              <param name="min_rmsd_filter" type="integer"
-                  value="1"
-                  min="1" max="1000"
+              <param name="min_rmsd_filter" type="float"
+                  value="1.0"
+                  
                   label="min_rmsd_filter" help="minimum RMSD between output poses." optional="false"/>
             
-              <param name="energy_range" type="integer"
-                  value="3"
-                  min="1" max="1000"
+              <param name="energy_range" type="float"
+                  value="3.0"
+                  
                   label="energy_range" help="maximum energy difference between the best binding mode and the worst one displayed (kcal/mol)." optional="false"/>
             
               <param name="binary_path" type="text" label="binary_path" help="path to smina in your local computer." optional="false"
@@ -127,10 +127,15 @@
                 </param>
             
               <param name="scoring" type="text" label="scoring" help="scoring function to be used." optional="false"
-                  value="vinardo"
+                  value="vina"
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
+            
+              <param name="seed" type="integer"
+                  value="1234"
+                  min="-9999999" max="9999999"
+                  label="seed" help="random number generator seed." optional="false"/>
             
           </section>
     </inputs>

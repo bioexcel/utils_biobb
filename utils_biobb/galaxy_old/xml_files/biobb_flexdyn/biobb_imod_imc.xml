@@ -1,8 +1,8 @@
-<tool id="biobb_flexdyn_imod_imc_ext" name="ImodImc" version="5.3.0" >
+<tool id="biobb_flexdyn_imod_imc_ext" name="ImodImc" version="5.4.0" >
     <description>: Wrapper of the imc tool</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_flexdyn</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -93,8 +93,8 @@
                   
                   label="num_modes" help="Number of eigenvectors to be employed" optional="false"/>
             
-              <param name="amplitude" type="integer"
-                  value="1"
+              <param name="amplitude" type="float"
+                  value="1.0"
                   
                   label="amplitude" help="Amplitude linear factor to scale motion" optional="false"/>
             

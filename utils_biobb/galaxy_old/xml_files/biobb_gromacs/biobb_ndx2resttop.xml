@@ -1,8 +1,8 @@
-<tool id="biobb_gromacs_ndx2resttop_ext" name="Ndx2resttop" version="5.3.2" >
+<tool id="biobb_gromacs_ndx2resttop_ext" name="Ndx2resttop" version="5.4.0" >
     <description>: Generate a restrained topology from an index NDX file.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.0"
         >biobb_gromacs</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -77,8 +77,8 @@
           </conditional>
           <section name="properties" title="Properties Input">
             
-              <param name="posres_names" type="text" label="posres_names" help="Space-separated preprocessor macro names, one per triplet (e.g. ``&#34;CHAIN_A_POSRES CHAIN_B_POSRES&#34;``). Activated at grompp time via ``-D &lt;name&gt;``. Must match the length of ref_rest_mol_triplet_list." optional="false"
-                  value="CUSTOM_POSRES"
+              <param name="posres_names" type="text" label="posres_names" help="Space-separated preprocessor macro names, one per triplet (e.g. ``&#34;CHAIN_A_POSRES CHAIN_B_POSRES&#34;``). Activated at grompp time via ``-D &lt;name&gt;``. Must match the length of ref_rest_mol_triplet_list. If not set, CUSTOM_POSRES for every triplet." optional="true"
+                  
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

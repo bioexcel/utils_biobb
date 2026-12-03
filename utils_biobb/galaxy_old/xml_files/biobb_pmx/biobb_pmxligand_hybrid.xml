@@ -1,8 +1,8 @@
-<tool id="biobb_pmx_pmxligand_hybrid_ext" name="PmxligandHybrid" version="5.3.1" >
+<tool id="biobb_pmx_pmxligand_hybrid_ext" name="PmxligandHybrid" version="5.4.0" >
     <description>: Wrapper class for the PMX ligand_hybrid module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_pmx</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -170,19 +170,19 @@
                 />
             
               <param name="scDUMm" type="float"
-                  value="1.0"
                   
-                  label="scDUMm" help="Scale dummy masses using the counterpart atoms." optional="false"/>
+                  
+                  label="scDUMm" help="Scale dummy masses using the counterpart atoms. If not set, the tool uses its own default." optional="true"/>
             
               <param name="scDUMa" type="float"
-                  value="1.0"
                   
-                  label="scDUMa" help="Scale bonded dummy angle parameters." optional="false"/>
+                  
+                  label="scDUMa" help="Scale bonded dummy angle parameters. If not set, the tool uses its own default." optional="true"/>
             
               <param name="scDUMd" type="float"
-                  value="1.0"
                   
-                  label="scDUMd" help="Scale bonded dummy dihedral parameters." optional="false"/>
+                  
+                  label="scDUMd" help="Scale bonded dummy dihedral parameters. If not set, the tool uses its own default." optional="true"/>
             
               <param name="deAng" type="boolean"
                   
@@ -190,9 +190,9 @@
                 />
             
               <param name="distance" type="float"
-                  value="0.05"
                   
-                  label="distance" help="Distance (nm) between atoms to consider them morphable for alignment approach (Only used if input_pairs_path is not provided)." optional="false"/>
+                  
+                  label="distance" help="Distance (nm) between atoms to consider them morphable for alignment approach (Only used if input_pairs_path is not provided). If not set, the tool uses its own default." optional="true"/>
             
               <param name="binary_path" type="text" label="binary_path" help="Path to the PMX command line interface." optional="false"
                   value="pmx"

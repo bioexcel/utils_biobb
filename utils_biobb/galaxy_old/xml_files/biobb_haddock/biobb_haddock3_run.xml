@@ -1,8 +1,8 @@
-<tool id="biobb_haddock_haddock3_run_ext" name="Haddock3Run" version="5.3.3" >
+<tool id="biobb_haddock_haddock3_run_ext" name="Haddock3Run" version="5.4.0" >
     <description>: Wrapper class for the HADDOCK3 Run module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.3"
+        version="5.4.0"
         >biobb_haddock</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -22,7 +22,7 @@
           #else if $config.sele == "option2":
             --config '${config.jsonstr}'
           #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__cfg__dq__:${properties.cfg},__dq__restart_from__dq__:${properties.restart_from},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
+            --config '__oc____dq__properties__dq__:__oc____dq__cfg__dq__:${properties.cfg},__dq__global_cfg__dq__:${properties.global_cfg},__dq__restart_from__dq__:${properties.restart_from},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
           #end if
         
           #if str($input_haddock_wf_data) != 'None':
@@ -81,13 +81,17 @@
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
             
+              <param name="global_cfg" type="text" label="global_cfg" help="Global configuration options specification. (Json)" value="{}">
+                  <sanitizer><valid initial="string.printable"/></sanitizer>
+                </param>
+            
               <param name="restart_from" type="integer"
                   
                   
                   label="restart_from" help="Restart the run from a given step, this maps to the HADDOCK3 --restart option. Step folders from the selected step onward will be deleted. Use 0 to start the run from scratch, reusing an existing non-empty run_dir." optional="true"/>
             
               <param name="binary_path" type="text" label="binary_path" help="Path to the haddock haddock executable binary." optional="false"
-                  value="haddock"
+                  value="haddock3"
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

@@ -1,8 +1,8 @@
-<tool id="biobb_dna_dna_timeseries_ext" name="DnaTimeseries" version="5.3.0" >
+<tool id="biobb_dna_dna_timeseries_ext" name="DnaTimeseries" version="5.4.0" >
     <description>: Created time series and histogram plots for each base pair from a helical parameter series file.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_dna</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -20,7 +20,7 @@
           #else if $config.sele == "option2":
             --config '${config.jsonstr}'
           #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__sequence__dq__:__dq__${properties.sequence}__dq__,__dq__bins__dq__:${properties.bins},__dq__helpar_name__dq__:__dq__${properties.helpar_name}__dq__,__dq__stride__dq__:${properties.stride},__dq__seqpos__dq__:${properties.seqpos}__cc____cc__'
+            --config '__oc____dq__properties__dq__:__oc____dq__sequence__dq__:__dq__${properties.sequence}__dq__,__dq__bins__dq__:__dq__${properties.bins}__dq__,__dq__helpar_name__dq__:__dq__${properties.helpar_name}__dq__,__dq__stride__dq__:${properties.stride},__dq__seqpos__dq__:${properties.seqpos}__cc____cc__'
           #end if
         
           #if str($input_ser_path) != 'None':
@@ -73,10 +73,11 @@
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
             
-              <param name="bins" type="integer"
-                  
-                  
-                  label="bins" help="Bins for histogram. Parameter has same options as matplotlib.pyplot.hist." optional="true"/>
+              <param name="bins" type="text" label="bins" help="Bins for histogram: a number of bins or a binning method. Parameter has same options as matplotlib.pyplot.hist." optional="false"
+                  value="auto"
+                >
+                  <sanitizer><valid initial="string.printable"/></sanitizer>
+                </param>
             
               <param name="helpar_name" type="select" label="helpar_name" help="Helical parameter name. It must match the name of the helical parameter in the .ser input file. " multiple="false">
                   
@@ -299,7 +300,7 @@
                 </param>
             
               <param name="stride" type="integer"
-                  value="1000"
+                  value="10"
                   
                   label="stride" help="granularity of the number of snapshots for plotting time series." optional="false"/>
             

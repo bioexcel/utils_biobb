@@ -1,8 +1,8 @@
-<tool id="biobb_mem_fatslim_membranes_ext" name="FatslimMembranes" version="5.3.1" >
+<tool id="biobb_mem_fatslim_membranes_ext" name="FatslimMembranes" version="5.4.0" >
     <description>: Wrapper of the FATSLiM membranes module for leaflet and membrane identification.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_mem</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -24,7 +24,7 @@
           #else if $config.sele == "option2":
             --config '${config.jsonstr}'
           #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__selection__dq__:__dq__${properties.selection}__dq__,__dq__cutoff__dq__:${properties.cutoff},__dq__begin_frame__dq__:${properties.begin_frame},__dq__end_frame__dq__:${properties.end_frame},__dq__ignore_no_box__dq__:${properties.ignore_no_box},__dq__return_hydrogen__dq__:${properties.return_hydrogen},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
+            --config '__oc____dq__properties__dq__:__oc____dq__selection__dq__:__dq__${properties.selection}__dq__,__dq__cutoff__dq__:${properties.cutoff},__dq__frame__dq__:${properties.frame},__dq__ignore_no_box__dq__:${properties.ignore_no_box},__dq__return_hydrogen__dq__:${properties.return_hydrogen},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
           #end if
         
           #if str($input_top_path) != 'None':
@@ -98,19 +98,14 @@
                   
                   label="cutoff" help="Cutoff distance (in nm) to be used when leaflet identification is performed." optional="false"/>
             
-              <param name="begin_frame" type="integer"
-                  value="-1"
+              <param name="frame" type="integer"
+                  value="0"
                   
-                  label="begin_frame" help="First frame index to be used for analysis." optional="false"/>
-            
-              <param name="end_frame" type="integer"
-                  value="-1"
-                  
-                  label="end_frame" help="Last frame index to be used for analysis." optional="false"/>
+                  label="frame" help="Index of the trajectory frame whose leaflets are identified (-1: the last frame)." optional="true"/>
             
               <param name="ignore_no_box" type="boolean"
                   
-                  label="ignore_no_box" help="Ignore the absence of box information in the topology. If the topology does not contain box information, the box will be set to the minimum and maximum positions of the atoms."
+                  label="ignore_no_box" help="Ignore the absence of box information in the trajectory. If the trajectory does not contain box information, the box will be set to the minimum and maximum positions of the atoms in the trajectory."
                 />
             
               <param name="return_hydrogen" type="boolean"

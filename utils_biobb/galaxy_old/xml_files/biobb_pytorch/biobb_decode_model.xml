@@ -1,8 +1,8 @@
-<tool id="biobb_pytorch_decode_model_ext" name="DecodeModel" version="5.3.0" >
+<tool id="biobb_pytorch_decode_model_ext" name="DecodeModel" version="5.4.0" >
     <description>: Evaluates a PyTorch autoencoder from the given properties.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_pytorch</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

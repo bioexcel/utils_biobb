@@ -1,8 +1,8 @@
-<tool id="biobb_chemistry_babel_minimize_ext" name="BabelMinimize" version="5.3.2" >
+<tool id="biobb_chemistry_babel_minimize_ext" name="BabelMinimize" version="5.4.1" >
     <description>: This class is a wrapper of the Open Babel tool.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.1"
         >biobb_chemistry</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -68,14 +68,14 @@
           <section name="properties" title="Properties Input">
             
               <param name="criteria" type="float"
-                  value="1e-06"
                   
-                  label="criteria" help="Convergence criteria" optional="false"/>
+                  
+                  label="criteria" help="Convergence criteria. If not set, obminimize uses its own default." optional="true"/>
             
-              <param name="method" type="select" label="method" help="Method. " multiple="false">
+              <param name="method" type="select" label="method" help="Method. If not set, obminimize uses its own default. " multiple="false">
                   
                     <option value="cg"
-                      selected="true"
+                      
                     >cg
                        - conjugate gradients algorithm
                     </option>
@@ -88,7 +88,7 @@
                   
                 </param>
             
-              <param name="force_field" type="select" label="force_field" help="Force field. " multiple="false">
+              <param name="force_field" type="select" label="force_field" help="Force field. If not set, obminimize uses its own default. " multiple="false">
                   
                     <option value="GAFF"
                       
@@ -124,33 +124,33 @@
             
               <param name="hydrogens" type="boolean"
                   
-                  label="hydrogens" help="Add hydrogen atoms."
+                  label="hydrogens" help="Add hydrogen atoms. If not set, obminimize uses its own default."
                 />
             
               <param name="steps" type="integer"
-                  value="2500"
                   
-                  label="steps" help="Maximum number of steps." optional="false"/>
+                  
+                  label="steps" help="Maximum number of steps. If not set, obminimize uses its own default." optional="true"/>
             
               <param name="cutoff" type="boolean"
                   
-                  label="cutoff" help="Use cut-off."
+                  label="cutoff" help="Use cut-off. If not set, obminimize uses its own default."
                 />
             
               <param name="rvdw" type="float"
-                  value="6.0"
                   
-                  label="rvdw" help="VDW cut-off distance." optional="false"/>
+                  
+                  label="rvdw" help="VDW cut-off distance. If not set, obminimize uses its own default." optional="true"/>
             
               <param name="rele" type="float"
-                  value="10.0"
                   
-                  label="rele" help="Electrostatic cut-off distance." optional="false"/>
+                  
+                  label="rele" help="Electrostatic cut-off distance. If not set, obminimize uses its own default." optional="true"/>
             
               <param name="frequency" type="integer"
-                  value="10"
                   
-                  label="frequency" help="Frequency to update the non-bonded pairs." optional="false"/>
+                  
+                  label="frequency" help="Frequency to update the non-bonded pairs. If not set, obminimize uses its own default." optional="true"/>
             
               <param name="binary_path" type="text" label="binary_path" help="Path to the obminimize executable binary." optional="false"
                   value="obminimize"

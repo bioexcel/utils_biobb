@@ -1,8 +1,8 @@
-<tool id="biobb_dna_biobb_curves_ext" name="BiobbCurves" version="5.3.0" >
+<tool id="biobb_dna_biobb_curves_ext" name="BiobbCurves" version="5.4.0" >
     <description>: Wrapper for the Cur+ executable  that is part of the Curves+ software suite.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_dna</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -105,8 +105,8 @@
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
             
-              <param name="stdlib_path" type="text" label="stdlib_path" help="Path to Curves&#39; standard library files for nucleotides. If not specified will look for &#39;standard&#39; files in current directory." optional="false"
-                  value="standard"
+              <param name="stdlib_path" type="text" label="stdlib_path" help="Path to Curves&#39; standard library files for nucleotides. If not specified will look for &#39;standard&#39; files in current directory." optional="true"
+                  
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

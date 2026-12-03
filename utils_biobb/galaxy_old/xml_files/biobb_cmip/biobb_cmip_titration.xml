@@ -1,8 +1,8 @@
-<tool id="biobb_cmip_cmip_titration_ext" name="CmipTitration" version="5.3.1" >
+<tool id="biobb_cmip_cmip_titration_ext" name="CmipTitration" version="5.4.0" >
     <description>: Wrapper class for the CMIP titration module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_cmip</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -94,12 +94,12 @@
               <param name="energy_cutoff" type="float"
                   value="9999.9"
                   
-                  label="energy_cutoff" help="Energy cutoff, extremely hight value to enable the addition of all the ions and waters before reaching the cutoff." optional="false"/>
+                  label="energy_cutoff" help="Energy cutoff, extremely high value to enable the addition of all the ions and waters before reaching the cutoff." optional="false"/>
             
               <param name="num_wats" type="integer"
-                  value="10"
                   
-                  label="num_wats" help="Number of water molecules to be added." optional="false"/>
+                  
+                  label="num_wats" help="Number of water molecules to be added. If not set, the value of the params property or the CMIP default." optional="true"/>
             
               <param name="neutral" type="boolean"
                   
@@ -107,14 +107,14 @@
                 />
             
               <param name="num_positive_ions" type="integer"
-                  value="10"
                   
-                  label="num_positive_ions" help="Number of positive ions to be added (Tipatom IP=Na+)." optional="false"/>
+                  
+                  label="num_positive_ions" help="Number of positive ions to be added (Tipatom IP=Na+). If not set, the value of the params property or the CMIP default." optional="true"/>
             
               <param name="num_negative_ions" type="integer"
-                  value="10"
                   
-                  label="num_negative_ions" help="Number of negative ions to be added (Tipatom IM=Cl-)." optional="false"/>
+                  
+                  label="num_negative_ions" help="Number of negative ions to be added (Tipatom IM=Cl-). If not set, the value of the params property or the CMIP default." optional="true"/>
             
               <param name="binary_path" type="text" label="binary_path" help="Path to the CMIP Titration executable binary." optional="false"
                   value="titration"

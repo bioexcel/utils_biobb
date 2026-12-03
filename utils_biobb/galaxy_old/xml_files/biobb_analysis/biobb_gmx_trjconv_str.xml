@@ -1,8 +1,8 @@
-<tool id="biobb_analysis_gmx_trjconv_str_ext" name="GmxTrjconvStr" version="5.3.1" >
+<tool id="biobb_analysis_gmx_trjconv_str_ext" name="GmxTrjconvStr" version="5.4.0" >
     <description>: Wrapper of the GROMACS trjconv module for converting between GROMACS compatible structure file formats and/or extracting a selection of atoms.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_analysis</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -241,7 +241,7 @@
                   
                 </param>
             
-              <param name="pbc" type="select" label="pbc" help=". " multiple="false">
+              <param name="pbc" type="select" label="pbc" help=". If not set, GROMACS uses none. " multiple="false">
                   
                     <option value="none"
                       
@@ -288,11 +288,11 @@
                 </param>
             
               <param name="center" type="boolean"
-                  checked="true"
-                  label="center" help="Center atoms in box."
+                  
+                  label="center" help="Center the selection in the box."
                 />
             
-              <param name="ur" type="select" label="ur" help="Unit-cell representation. " multiple="false">
+              <param name="ur" type="select" label="ur" help="Unit-cell representation. If not set, GROMACS uses rect. " multiple="false">
                   
                     <option value="rect"
                       
@@ -307,17 +307,17 @@
                     </option>
                   
                     <option value="compact"
-                      selected="true"
+                      
                     >compact
                        - Puts all atoms at the closest distance from the center of the box
                     </option>
                   
                 </param>
             
-              <param name="fit" type="select" label="fit" help="Fit molecule to ref structure in the structure file. " multiple="false">
+              <param name="fit" type="select" label="fit" help="Fit molecule to ref structure in the structure file. If not set, GROMACS uses none. " multiple="false">
                   
                     <option value="none"
-                      selected="true"
+                      
                     >none
                        
                     </option>

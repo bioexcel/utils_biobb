@@ -1,8 +1,8 @@
-<tool id="biobb_pmx_pmxatom_mapping_ext" name="PmxatomMapping" version="5.3.1" >
+<tool id="biobb_pmx_pmxatom_mapping_ext" name="PmxatomMapping" version="5.4.0" >
     <description>: Wrapper class for the PMX atom_mapping module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_pmx</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -160,7 +160,7 @@
                 />
             
               <param name="noH2H" type="boolean"
-                  checked="true"
+                  
                   label="noH2H" help="Should non-polar hydrogens be discarded from morphing into any other hydrogen."
                 />
             
@@ -190,14 +190,14 @@
                 />
             
               <param name="nochirality" type="boolean"
-                  checked="true"
+                  
                   label="nochirality" help="Perform chirality check for MCS mapping."
                 />
             
               <param name="distance" type="float"
-                  value="0.05"
                   
-                  label="distance" help="Distance (nm) between atoms to consider them morphable for alignment approach." optional="false"/>
+                  
+                  label="distance" help="Distance (nm) between atoms to consider them morphable for alignment approach. If not set, the tool uses its own default." optional="true"/>
             
               <param name="timeout" type="integer"
                   value="10"

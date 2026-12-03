@@ -1,8 +1,8 @@
-<tool id="biobb_haddock_haddock3_actpass_to_ambig_ext" name="Haddock3ActpassToAmbig" version="5.3.3" >
+<tool id="biobb_haddock_haddock3_actpass_to_ambig_ext" name="Haddock3ActpassToAmbig" version="5.4.0" >
     <description>: Wrapper class for the Haddock-Restraints active_passive_to_ambig module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.3"
+        version="5.4.0"
         >biobb_haddock</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -79,7 +79,7 @@
             
               <param name="pass_to_act" type="boolean"
                   
-                  label="pass_to_act" help="Path to the haddock haddock executable binary."
+                  label="pass_to_act" help="If True, the passive residues of the input files become active and vice versa."
                 />
             
               <param name="segid_one" type="text" label="segid_one" help="Segid of the first model." optional="true"
@@ -95,7 +95,7 @@
                 </param>
             
               <param name="binary_path" type="text" label="binary_path" help="Path to the haddock haddock executable binary." optional="false"
-                  value="haddock"
+                  value="haddock3-restraints"
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

@@ -1,8 +1,8 @@
-<tool id="biobb_io_api_binding_site_ext" name="ApiBindingSite" version="5.3.2" >
+<tool id="biobb_io_api_binding_site_ext" name="ApiBindingSite" version="5.4.0" >
     <description>: This class is a wrapper for the PDBe REST API Binding Sites endpoint.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.0"
         >biobb_io</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

@@ -1,8 +1,8 @@
-<tool id="biobb_chemistry_acpype_convert_amber_to_gmx_ext" name="AcpypeConvertAmberToGmx" version="5.3.2" >
+<tool id="biobb_chemistry_acpype_convert_amber_to_gmx_ext" name="AcpypeConvertAmberToGmx" version="5.4.1" >
     <description>: This class is a wrapper of Acpype tool for the conversion of AMBER topologies to GROMACS.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.1"
         >biobb_chemistry</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

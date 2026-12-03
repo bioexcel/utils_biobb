@@ -1,8 +1,8 @@
-<tool id="biobb_dna_biobb_canal_ext" name="BiobbCanal" version="5.3.0" >
+<tool id="biobb_dna_biobb_canal_ext" name="BiobbCanal" version="5.4.0" >
     <description>: Wrapper for the Canal executable that is part of the Curves+ software suite.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_dna</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -108,8 +108,8 @@
                   
                   label="lev2" help="Upper base level limit used for analysis. If lev1 &gt; 0 and lev2 = 0, lev2 is set to lev1 (i.e. analyze lev1 only). If lev1=lev2=0, lev1 is set to 1 and lev2 is set to the length of the oligmer (i.e. analyze all levels)." optional="true"/>
             
-              <param name="nastr" type="text" label="nastr" help="character string used to indicate missing data in .ser files." optional="false"
-                  value="NA"
+              <param name="nastr" type="text" label="nastr" help="character string used to indicate missing data in .ser files. If not set, the tool uses its own default." optional="true"
+                  
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
@@ -134,8 +134,8 @@
                   label="corr" help="if True than output linear correlation coefficients between all variables."
                 />
             
-              <param name="sequence" type="text" label="sequence" help="sequence of the first strand of the corresponding DNA fragment, for each .cda file. If not given it will be parsed from .lis file." optional="false"
-                  value="Optional"
+              <param name="sequence" type="text" label="sequence" help="sequence of the first strand of the corresponding DNA fragment, for each .cda file. If not given it will be parsed from .lis file." optional="true"
+                  
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

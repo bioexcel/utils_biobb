@@ -1,8 +1,8 @@
-<tool id="biobb_gromacs_insert_molecules_ext" name="InsertMolecules" version="5.3.2" >
+<tool id="biobb_gromacs_insert_molecules_ext" name="InsertMolecules" version="5.4.0" >
     <description>: Wrapper of the GROMACS insert-molecules module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.0"
         >biobb_gromacs</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -24,7 +24,7 @@
           #else if $config.sele == "option2":
             --config '${config.jsonstr}'
           #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__nmol__dq__:${properties.nmol},__dq__box__dq__:__dq__${properties.box}__dq__,__dq__tries__dq__:${properties.tries},__dq__seed__dq__:${properties.seed},__dq__radius__dq__:${properties.radius},__dq__scale__dq__:${properties.scale},__dq__dr__dq__:__dq__${properties.dr}__dq__,__dq__rot__dq__:__dq__${properties.rot}__dq__,__dq__gmx_lib__dq__:__dq__${properties.gmx_lib}__dq__,__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
+            --config '__oc____dq__properties__dq__:__oc____dq__nmol__dq__:${properties.nmol},__dq__box__dq__:__dq__${properties.box}__dq__,__dq__tries__dq__:${properties.tries},__dq__seed__dq__:${properties.seed},__dq__radius__dq__:${properties.radius},__dq__scale__dq__:${properties.scale},__dq__dr__dq__:__dq__${properties.dr}__dq__,__dq__rot__dq__:__dq__${properties.rot}__dq__,__dq__gmx_lib__dq__:__dq__${properties.gmx_lib}__dq__,__dq__binary_path__dq__:__dq__${properties.binary_path}__dq__,__dq__gmx_nobackup__dq__:${properties.gmx_nobackup},__dq__gmx_nocopyright__dq__:${properties.gmx_nocopyright}__cc____cc__'
           #end if
         
           #if str($input_insert_gro_path) != 'None':
@@ -157,6 +157,16 @@
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
+            
+              <param name="gmx_nobackup" type="boolean"
+                  checked="true"
+                  label="gmx_nobackup" help="Add the -nobackup flag: GROMACS overwrites the existing files without backing them up."
+                />
+            
+              <param name="gmx_nocopyright" type="boolean"
+                  checked="true"
+                  label="gmx_nocopyright" help="Add the -nocopyright flag: GROMACS does not print its copyright and citation header."
+                />
             
               <param name="output_format" type="select" label="output_format" help="Format of the output file" multiple="false">
                   

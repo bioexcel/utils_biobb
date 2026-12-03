@@ -1,8 +1,8 @@
-<tool id="biobb_chemistry_acpype_params_gmx_opls_ext" name="AcpypeParamsGmxOpls" version="5.3.2" >
+<tool id="biobb_chemistry_acpype_params_gmx_opls_ext" name="AcpypeParamsGmxOpls" version="5.4.1" >
     <description>: This class is a wrapper of Acpype tool for generation of topologies for OPLS/AA.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.1"
         >biobb_chemistry</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -82,7 +82,7 @@
                 </param>
             
               <param name="charge" type="integer"
-                  value="0"
+                  
                   min="-20" max="20"
                   label="charge" help="Net molecular charge, for gas default is 0. If None the charge is guessed by acpype." optional="true"/>
             

@@ -1,8 +1,8 @@
-<tool id="biobb_pmx_pmxmutate_ext" name="Pmxmutate" version="5.3.1" >
+<tool id="biobb_pmx_pmxmutate_ext" name="Pmxmutate" version="5.4.0" >
     <description>: Wrapper class for the PMX mutate module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_pmx</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -94,8 +94,8 @@
                   label="resinfo" help="Show the list of 3-letter -&gt; 1-letter residues."
                 />
             
-              <param name="gmx_lib" type="text" label="gmx_lib" help="Path to the GMXLIB folder in your computer." optional="false"
-                  value="$CONDA_PREFIX/lib/python3.7/site-packages/pmx/data/mutff/"
+              <param name="gmx_lib" type="text" label="gmx_lib" help="Path to the GMXLIB folder in your computer. If not set, the mutff folder of the pmx package of the Python environment (in a container, of the image)." optional="true"
+                  
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

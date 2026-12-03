@@ -1,8 +1,8 @@
-<tool id="biobb_analysis_gmx_trjconv_trj_ext" name="GmxTrjconvTrj" version="5.3.1" >
+<tool id="biobb_analysis_gmx_trjconv_trj_ext" name="GmxTrjconvTrj" version="5.4.0" >
     <description>: Wrapper of the GROMACS trjconv module for converting between GROMACS compatible trajectory file formats and/or extracts a selection of atoms.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_analysis</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -242,22 +242,22 @@
                 </param>
             
               <param name="start" type="integer"
-                  value="0"
+                  
                   
                   label="start" help="Time of first frame to read from trajectory (default unit ps)." optional="true"/>
             
               <param name="end" type="integer"
-                  value="0"
+                  
                   
                   label="end" help="Time of last frame to read from trajectory (default unit ps)." optional="true"/>
             
               <param name="dt" type="integer"
-                  value="0"
+                  
                   
                   label="dt" help="Only write frame when t MOD dt = first time (ps)." optional="true"/>
             
               <param name="dump" type="integer"
-                  value="0"
+                  
                   
                   label="dump" help="Dump frame nearest specified time (ps). If specified, overrides the -b, -e and -dt options." optional="true"/>
             

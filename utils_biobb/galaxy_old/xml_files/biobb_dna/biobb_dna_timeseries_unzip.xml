@@ -1,8 +1,8 @@
-<tool id="biobb_dna_dna_timeseries_unzip_ext" name="DnaTimeseriesUnzip" version="5.3.0" >
+<tool id="biobb_dna_dna_timeseries_unzip_ext" name="DnaTimeseriesUnzip" version="5.4.0" >
     <description>: Tool for extracting dna_timeseries output files.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_dna</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

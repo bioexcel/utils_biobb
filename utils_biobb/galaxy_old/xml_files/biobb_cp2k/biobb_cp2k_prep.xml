@@ -1,8 +1,8 @@
-<tool id="biobb_cp2k_cp2k_prep_ext" name="Cp2kPrep" version="5.3.0" >
+<tool id="biobb_cp2k_cp2k_prep_ext" name="Cp2kPrep" version="5.4.0" >
     <description>: Helper bb to prepare inputs for the CP2K QM tool module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_cp2k</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

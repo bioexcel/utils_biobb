@@ -1,8 +1,8 @@
-<tool id="biobb_dna_dna_averages_ext" name="DnaAverages" version="5.3.0" >
+<tool id="biobb_dna_dna_averages_ext" name="DnaAverages" version="5.4.0" >
     <description>: Load .ser file for a given helical parameter and read each column corresponding to a base calculating average over each one.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_dna</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -81,8 +81,8 @@
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
             
-              <param name="helpar_name" type="text" label="helpar_name" help="helical parameter name." optional="false"
-                  value="Optional"
+              <param name="helpar_name" type="text" label="helpar_name" help="helical parameter name." optional="true"
+                  
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

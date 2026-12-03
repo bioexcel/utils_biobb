@@ -1,8 +1,8 @@
-<tool id="biobb_flexserv_pcz_zip_ext" name="PczZip" version="5.3.0" >
+<tool id="biobb_flexserv_pcz_zip_ext" name="PczZip" version="5.4.0" >
     <description>: Wrapper of the pcazip tool from the PCAsuite FlexServ module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_flexserv</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -89,9 +89,9 @@
                   label="neigenv" help="Number of generated eigenvectors" optional="true"/>
             
               <param name="variance" type="integer"
-                  value="90"
                   
-                  label="variance" help="Percentage of variance captured by the final set of eigenvectors" optional="false"/>
+                  
+                  label="variance" help="Percentage of variance captured by the final set of eigenvectors" optional="true"/>
             
               <param name="verbose" type="boolean"
                   

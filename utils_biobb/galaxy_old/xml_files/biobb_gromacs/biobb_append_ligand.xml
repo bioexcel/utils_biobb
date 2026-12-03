@@ -1,8 +1,8 @@
-<tool id="biobb_gromacs_append_ligand_ext" name="AppendLigand" version="5.3.2" >
+<tool id="biobb_gromacs_append_ligand_ext" name="AppendLigand" version="5.4.0" >
     <description>: This class takes a ligand ITP file and inserts it in a topology.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.0"
         >biobb_gromacs</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

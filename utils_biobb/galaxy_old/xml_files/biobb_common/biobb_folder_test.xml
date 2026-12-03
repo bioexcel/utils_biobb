@@ -1,8 +1,8 @@
-<tool id="biobb_common_folder_test_ext" name="FolderTest" version="5.3.3" >
+<tool id="biobb_common_folder_test_ext" name="FolderTest" version="5.4.0" >
     <description>: Wrapper class for the FolderTest module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.3"
+        version="5.4.0"
         >biobb_common</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

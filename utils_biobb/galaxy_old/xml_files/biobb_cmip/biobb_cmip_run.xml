@@ -1,8 +1,8 @@
-<tool id="biobb_cmip_cmip_run_ext" name="CmipRun" version="5.3.1" >
+<tool id="biobb_cmip_cmip_run_ext" name="CmipRun" version="5.4.0" >
     <description>: Wrapper class for the CMIP cmip module.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_cmip</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -131,12 +131,12 @@
         
           <param name="input_json_box_path" type="data" format="json"  optional="True" label="input JSON file" help="Path to the input CMIP box in JSON format. Format: [input].json"/>
         
-          <param name="input_json_external_box_path" type="data" format="json"  optional="True" label="input JSON file" help="Path to the input CMIP box in JSON format. Format: [input].json"/>
+          <param name="input_json_external_box_path" type="data" format="json"  optional="True" label="input JSON file" help="Path to the input external CMIP box in JSON format. Format: [input].json"/>
         
         
           <param name="outname_output_pdb_path" type="text" value="mycmip_run.pdb"
               optional="True" label="output PDB name"
-              help="Path to the output PDB file Format: [output].pdb "/>
+              help="Path to the output PDB file, its name must end in .pdb and not contain underscores Format: [output].pdb "/>
         
           <param name="outname_output_grd_path" type="text" value="mycmip_run.grd"
               optional="True" label="output GRD name"

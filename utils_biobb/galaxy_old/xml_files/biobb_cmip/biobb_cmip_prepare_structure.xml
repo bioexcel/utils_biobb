@@ -1,8 +1,8 @@
-<tool id="biobb_cmip_cmip_prepare_structure_ext" name="CmipPrepareStructure" version="5.3.1" >
+<tool id="biobb_cmip_cmip_prepare_structure_ext" name="CmipPrepareStructure" version="5.4.0" >
     <description>: Generate a CMIP suitable PDB input.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_cmip</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

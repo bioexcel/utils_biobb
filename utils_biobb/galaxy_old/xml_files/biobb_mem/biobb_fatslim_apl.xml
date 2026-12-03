@@ -1,8 +1,8 @@
-<tool id="biobb_mem_fatslim_apl_ext" name="FatslimApl" version="5.3.1" >
+<tool id="biobb_mem_fatslim_apl_ext" name="FatslimApl" version="5.4.0" >
     <description>: Wrapper of the FATSLiM area per lipid module for area per lipid calculation.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_mem</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -24,7 +24,7 @@
           #else if $config.sele == "option2":
             --config '${config.jsonstr}'
           #else if $config.sele == "option3":
-            --config '__oc____dq__properties__dq__:__oc____dq__lipid_selection__dq__:__dq__${properties.lipid_selection}__dq__,__dq__protein_selection__dq__:__dq__${properties.protein_selection}__dq__,__dq__cutoff__dq__:${properties.cutoff},__dq__limit__dq__:${properties.limit},__dq__begin_frame__dq__:${properties.begin_frame},__dq__end_frame__dq__:${properties.end_frame},__dq__ignore_no_box__dq__:${properties.ignore_no_box},__dq__return_hydrogen__dq__:${properties.return_hydrogen},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
+            --config '__oc____dq__properties__dq__:__oc____dq__lipid_selection__dq__:__dq__${properties.lipid_selection}__dq__,__dq__protein_selection__dq__:__dq__${properties.protein_selection}__dq__,__dq__cutoff__dq__:${properties.cutoff},__dq__limit__dq__:${properties.limit},__dq__begin_frame__dq__:${properties.begin_frame},__dq__end_frame__dq__:${properties.end_frame},__dq__ignore_no_box__dq__:${properties.ignore_no_box},__dq__binary_path__dq__:__dq__${properties.binary_path}__dq____cc____cc__'
           #end if
         
           #if str($input_top_path) != 'None':
@@ -68,7 +68,7 @@
         
           <param name="outname_output_csv_path" type="text" value="myfatslim_apl.csv"
               optional="False" label="output CSV name"
-              help="Path to the output CSV file Format: [output].csv "/>
+              help="Path to the output CSV file with the area of each lipid in each analysed frame Format: [output].csv "/>
         
         <conditional name="config">
             <param name="sele" type="select" label="Take tool settings:" help="Select where tool settings are to be read from">
@@ -112,21 +112,16 @@
               <param name="begin_frame" type="integer"
                   value="-1"
                   
-                  label="begin_frame" help="First frame index to be used for analysis." optional="false"/>
+                  label="begin_frame" help="Index of the first trajectory frame analysed (-1: the first frame)." optional="false"/>
             
               <param name="end_frame" type="integer"
                   value="-1"
                   
-                  label="end_frame" help="Last frame index to be used for analysis." optional="false"/>
+                  label="end_frame" help="Index of the trajectory frame where the analysis stops, not analysed (-1: up to the last frame)." optional="false"/>
             
               <param name="ignore_no_box" type="boolean"
                   
-                  label="ignore_no_box" help="Ignore the absence of box information in the topology. If the topology does not contain box information, the box will be set to the minimum and maximum positions of the atoms."
-                />
-            
-              <param name="return_hydrogen" type="boolean"
-                  
-                  label="return_hydrogen" help="Include hydrogen atoms in the output index file."
+                  label="ignore_no_box" help="Ignore the absence of box information in the trajectory. If the trajectory does not contain box information, the box will be set to the minimum and maximum positions of the atoms in the trajectory."
                 />
             
               <param name="binary_path" type="text" label="binary_path" help="Path to the fatslim executable binary." optional="false"

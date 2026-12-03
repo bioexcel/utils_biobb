@@ -1,8 +1,8 @@
-<tool id="biobb_io_mddb_ext" name="Mddb" version="5.3.2" >
+<tool id="biobb_io_mddb_ext" name="Mddb" version="5.4.0" >
     <description>: This class is a wrapper for downloading a trajectory / topology pair from the MDDB Database.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.2"
+        version="5.4.0"
         >biobb_io</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -105,8 +105,8 @@
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>
             
-              <param name="selection" type="text" label="selection" help="Specify a NGL-formatted selection for the returned trajectory. See here for the kind of selection that can be used: http://nglviewer.org/ngl/api/manual/usage/selection-language.html." optional="true"
-                  
+              <param name="selection" type="text" label="selection" help="Specify a NGL-formatted selection for the returned trajectory. See here for the kind of selection that can be used: http://nglviewer.org/ngl/api/manual/usage/selection-language.html." optional="false"
+                  value="*"
                 >
                   <sanitizer><valid initial="string.printable"/></sanitizer>
                 </param>

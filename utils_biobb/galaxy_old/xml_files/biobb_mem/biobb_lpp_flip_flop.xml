@@ -1,8 +1,8 @@
-<tool id="biobb_mem_lpp_flip_flop_ext" name="LppFlipFlop" version="5.3.1" >
+<tool id="biobb_mem_lpp_flip_flop_ext" name="LppFlipFlop" version="5.4.0" >
     <description>: Wrapper of the LiPyphilic FlipFlop module for finding flip-flop events in a lipid bilayer.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_mem</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -114,7 +114,7 @@
                   label="frame_cutoff" help="To be counted as a successful flip-flop, a molecule must reside in its new leaflet for at least ‘frame_cutoff’ consecutive frames. The default is 1, in which case the molecule only needs to move to the opposing leaflet for a single frame for the flip-flop to be successful." optional="false"/>
             
               <param name="ignore_no_box" type="boolean"
-                  
+                  checked="true"
                   label="ignore_no_box" help="Ignore the absence of box information in the trajectory. If the trajectory does not contain box information, the box will be set to the minimum and maximum positions of the atoms in the trajectory."
                 />
             

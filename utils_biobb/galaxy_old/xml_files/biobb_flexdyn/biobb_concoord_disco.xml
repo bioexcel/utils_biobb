@@ -1,8 +1,8 @@
-<tool id="biobb_flexdyn_concoord_disco_ext" name="ConcoordDisco" version="5.3.0" >
+<tool id="biobb_flexdyn_concoord_disco_ext" name="ConcoordDisco" version="5.4.0" >
     <description>: Wrapper of the Disco tool from the Concoord package.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_flexdyn</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
@@ -146,16 +146,16 @@
                 </param>
             
               <param name="num_structs" type="integer"
-                  value="500"
                   
-                  label="num_structs" help="Number of structures to be generated" optional="false"/>
+                  
+                  label="num_structs" help="Number of structures to be generated. If not set, CONCOORD uses 500." optional="true"/>
             
               <param name="num_iterations" type="integer"
-                  value="2500"
                   
-                  label="num_iterations" help="Maximum number of iterations per structure" optional="false"/>
+                  
+                  label="num_iterations" help="Maximum number of iterations per structure. If not set, CONCOORD uses 2500." optional="true"/>
             
-              <param name="chirality_check" type="select" label="chirality_check" help="Chirality check. " multiple="false">
+              <param name="chirality_check" type="select" label="chirality_check" help="Chirality check. If not set, CONCOORD uses 2. " multiple="false">
                   
                     <option value="0"
                       
@@ -170,7 +170,7 @@
                     </option>
                   
                     <option value="2"
-                      selected="true"
+                      
                     >2
                        - check on the fly
                     </option>
@@ -178,9 +178,9 @@
                 </param>
             
               <param name="bs" type="integer"
-                  value="0"
                   
-                  label="bs" help="Number of rounds of triangular bound smoothing (default 0), (if &gt;= 6, tetragonal BS is activated)" optional="true"/>
+                  
+                  label="bs" help="Number of rounds of triangular bound smoothing (default 0), (if &gt;= 6, tetragonal BS is activated). If not set, CONCOORD uses 0." optional="true"/>
             
               <param name="nofit" type="boolean"
                   
@@ -188,29 +188,29 @@
                 />
             
               <param name="seed" type="integer"
-                  value="741265"
                   
-                  label="seed" help="Initial random seed" optional="false"/>
+                  
+                  label="seed" help="Initial random seed. If not set, CONCOORD uses 741265." optional="true"/>
             
               <param name="violation" type="float"
-                  value="1.0"
                   
-                  label="violation" help="Maximal acceptable sum of violations (nm)" optional="false"/>
+                  
+                  label="violation" help="Maximal acceptable sum of violations (nm). If not set, CONCOORD uses 1.0." optional="true"/>
             
               <param name="convergence" type="integer"
-                  value="50"
                   
-                  label="convergence" help="Consider convergence failed after this number of non-productive iterations" optional="false"/>
+                  
+                  label="convergence" help="Consider convergence failed after this number of non-productive iterations. If not set, CONCOORD uses 500." optional="true"/>
             
               <param name="trials" type="integer"
-                  value="25"
                   
-                  label="trials" help="Maximum number of trials per run" optional="false"/>
+                  
+                  label="trials" help="Maximum number of trials per run. If not set, CONCOORD uses 25." optional="true"/>
             
-              <param name="damp" type="select" label="damp" help="Damping factor for distance corrections. " multiple="false">
+              <param name="damp" type="select" label="damp" help="Damping factor for distance corrections. If not set, CONCOORD uses 1. " multiple="false">
                   
                     <option value="1"
-                      selected="true"
+                      
                     >1
                        - default
                     </option>
@@ -224,9 +224,9 @@
                 </param>
             
               <param name="dyn" type="integer"
-                  value="1"
                   
-                  label="dyn" help="Number of rounds to dynamically set tolerances" optional="false"/>
+                  
+                  label="dyn" help="Number of rounds to dynamically set tolerances. If not set, CONCOORD uses 0." optional="true"/>
             
               <param name="bump" type="boolean"
                   
@@ -234,14 +234,14 @@
                 />
             
               <param name="pairlist_freq" type="integer"
-                  value="10"
                   
-                  label="pairlist_freq" help="Pairlist update frequency in steps (only valid together with bump)" optional="false"/>
+                  
+                  label="pairlist_freq" help="Pairlist update frequency in steps (only valid together with bump). If not set, CONCOORD uses 10." optional="true"/>
             
               <param name="cutoff" type="float"
-                  value="0.5"
                   
-                  label="cutoff" help="Cut-off radius for pairlist (nm) (only valid together with bump)" optional="false"/>
+                  
+                  label="cutoff" help="Cut-off radius for pairlist (nm) (only valid together with bump). If not set, CONCOORD uses 0.5." optional="true"/>
             
               <param name="ref" type="boolean"
                   
@@ -249,9 +249,9 @@
                 />
             
               <param name="scale" type="integer"
-                  value="1"
                   
-                  label="scale" help="Pre-scale coordinates with this factor" optional="false"/>
+                  
+                  label="scale" help="Pre-scale coordinates with this factor. If not set, CONCOORD uses 1." optional="true"/>
             
               <param name="output_format" type="select" label="output_format" help="Format of the output file" multiple="false">
                   

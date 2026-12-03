@@ -1,8 +1,8 @@
-<tool id="biobb_mem_lpp_zpositions_ext" name="LppZpositions" version="5.3.1" >
+<tool id="biobb_mem_lpp_zpositions_ext" name="LppZpositions" version="5.4.0" >
     <description>: Wrapper of the LiPyphilic ZPositions module for calculating the z distance of lipids to the bilayer center.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.1"
+        version="5.4.0"
         >biobb_mem</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[

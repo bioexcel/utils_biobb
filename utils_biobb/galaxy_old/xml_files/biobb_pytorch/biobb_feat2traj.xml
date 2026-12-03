@@ -1,8 +1,8 @@
-<tool id="biobb_pytorch_feat2traj_ext" name="Feat2traj" version="5.3.0" >
+<tool id="biobb_pytorch_feat2traj_ext" name="Feat2traj" version="5.4.0" >
     <description>: Converts a .pt file (features) to a trajectory using cartesian indices and topology from the stats file.</description>
     <requirements>
         <requirement type="package"
-        version="5.3.0"
+        version="5.4.0"
         >biobb_pytorch</requirement>
     </requirements>
     <command detect_errors="aggressive"><![CDATA[
