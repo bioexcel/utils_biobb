@@ -233,23 +233,24 @@ def main():
                             v['multiple'] = 'false'
                         data['props'][k] = v
                         #
-                        # Generating "galaxyfied" Json string for config parameter
+                        # Json string for the config file of the tool (configfile config_file of the template):
+                        # plain Json, not escaped as Galaxy does on the command line
                         if v['type'] in ('string', 'select'):
                             if 'multiple' in v and v['multiple'] != 'false':
                                 # ["${'","'.join($properties.k)}"]
-                                txt = "__ob____dq__${'__dq__,__dq__'.join($properties." + \
-                                    k + ")}__dq____cb__"
+                                txt = "[\"${'\",\"'.join($properties." + \
+                                    k + ")}\"]"
                             else:
                                 # "${k}"
-                                txt = "__dq__${properties." + k + "}__dq__"
-                            props_str.append("__dq__" + k + "__dq__:" + txt)
+                                txt = "\"${properties." + k + "}\""
+                            props_str.append("\"" + k + "\":" + txt)
 
                         else:
                             props_str.append(
-                                "__dq__" + k + "__dq__:${properties." + k + "}")
+                                "\"" + k + "\":${properties." + k + "}")
 
-                    data['config_str'] = "__oc____dq__properties__dq__:__oc__" + \
-                        ",".join(props_str) + "__cc____cc__"
+                    data['config_str'] = "{\"properties\":{" + \
+                        ",".join(props_str) + "}}"
                     # print(data)
                     # Adding output_format when multiple output formats
                     n_formats_required = len(multiple_formats_required)
